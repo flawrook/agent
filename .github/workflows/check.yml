@@ -6,7 +6,7 @@
 #     pull_request:
 #   jobs:
 #     flawrook:
-#       uses: flawrook/agent/.github/workflows/check.yml@v1
+#       uses: flawrook/agent/.github/workflows/check.yml@v2
 #       secrets:
 #         FLAWROOK_TOKEN: ${{ secrets.FLAWROOK_TOKEN }}
 #
@@ -15,6 +15,9 @@
 # when the change brings a new finding at the priorities `fail-on` names (P1 or P2 by default), and ends with a
 # warning when FlawRook can't be reached, refuses the request or sends an answer the job can't read. To check a built
 # image, use the image step, flawrook/agent/ci@v1, in the job that builds it.
+#
+# Version 2 changes nothing here but this header: it adds secrets.yml beside this workflow. To check the commits a
+# change adds for secrets too, add a job that calls flawrook/agent/.github/workflows/secrets.yml@v2.
 name: FlawRook check
 on:
   workflow_call:
